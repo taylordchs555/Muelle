@@ -63,6 +63,24 @@ pub(super) fn cycle_target(windows: &[isize], click_shows_windows: bool) -> Opti
 
 impl App {
     pub(super) fn on_mouse_move(&mut self) -> Result<()> {
+        self.on_mouse_move_with_dwell(false)
+    }
+
+    pub(super) fn on_mouse_move_with_dwell(
+        &mut self,
+        dwell_completed: bool,
+    ) -> Result<()> {
+        if !dwell_completed
+            && self.config.hides_automatically()
+            && self.edge_watch.is_some()
+            && !self.hovering
+            && self.slide.target != 0.0
+            && self.drag.is_none()
+            && self.press.is_none()
+            && !self.drag_over
+        {
+            return Ok(());
+        }
         // A player or browser can enter full screen without changing focus.
         // Do not let a stale reveal-strip message raise the dock above it.
         if !self.hovering {
