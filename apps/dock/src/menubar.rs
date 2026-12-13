@@ -150,7 +150,7 @@ const TRACK_GAP: Duration = Duration::from_secs(4);
 /// Brief dwell before hovering the notch/island expands its popup, so passing
 /// through the top edge does not flash it open.
 const ISLAND_HOVER_TIMER: usize = 9;
-const ISLAND_HOVER_DELAY_MS: u32 = 150;
+const ISLAND_HOVER_DELAY_MS: u32 = 750;
 const PANEL_CLOSE_TIMER: usize = 10;
 /// Keyboard layout switches via Alt+Shift / Win+Space do not reliably fire
 /// `HSHELL_LANGUAGE` on Windows 11, and IME mode toggles ("KO:한" to "KO:A")
