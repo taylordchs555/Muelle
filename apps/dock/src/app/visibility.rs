@@ -447,7 +447,7 @@ impl App {
             .as_ref()
             .is_some_and(|stage| stage.spans_reveal(point))
         {
-            return self.on_mouse_move();
+            return self.on_mouse_move_with_dwell(true);
         }
         self.slide.target = 0.0;
         self.last_frame = Instant::now();
