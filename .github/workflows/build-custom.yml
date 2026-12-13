@@ -1,0 +1,29 @@
+name: Build Custom Muelle
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Download source code
+        uses: actions/checkout@v4
+
+      - name: Prepare Rust
+        run: rustup show
+
+      - name: Compile Muelle
+        run: cargo build --release --locked -p muelle
+
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: Muelle-Custom
+          path: target/release/muelle.exe
+          if-no-files-found: error
+          retention-days: 7
