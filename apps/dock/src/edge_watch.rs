@@ -21,7 +21,7 @@ pub const CHANGED: u32 = WM_APP + 26;
 /// How long the pointer rests on another display's edge before the dock
 /// moves there: long enough that passing by does not move it.
 const DWELL: Duration = Duration::from_millis(750);
-const MENU_DWELL: Duration = Duration::from_millis(150);
+const MENU_DWELL: Duration = Duration::from_millis(750);
 const EDGE_DEPTH: i32 = 2;
 /// Sampling away from the edges, where nothing can be revealed yet.
 const SAMPLE_MS: u32 = 80;
